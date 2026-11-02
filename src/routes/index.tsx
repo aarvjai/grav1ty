@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="dark relative -mt-16 flex text-foreground bg-background min-h-[100svh] items-center overflow-hidden">
+      <section className="dark relative -mt-20 flex text-foreground bg-background min-h-[100svh] items-center overflow-hidden">
         <img src={heroImg} alt="Athlete mid-air dunk" width={1920} height={1088}
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
         <div className="bg-side absolute inset-0" />

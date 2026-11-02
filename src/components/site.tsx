@@ -16,7 +16,7 @@ export const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src={logo.url} alt="GRAVITY" width={857} height={552} className="h-11 w-auto invert dark:invert-0" />
+      <img src={logo.url} alt="GRAVITY" width={857} height={552} className="h-14 w-auto invert dark:invert-0" />
     </Link>
   );
 }
@@ -25,7 +25,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
