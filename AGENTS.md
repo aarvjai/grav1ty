@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Site content (sports, tournaments, news) lives in src/lib/data.ts with shapes mirroring future DB tables; pages show empty states instead of invented scores/stats.
