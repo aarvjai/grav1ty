@@ -43,7 +43,7 @@ export const TOURNAMENTS: Tournament[] = [
   },
 ];
 
-export const FEATURED = TOURNAMENTS[0];
+export const FEATURED: Tournament = TOURNAMENTS[0]!;
 
 export type Announcement = { id: string; date: string; title: string; body: string; tag: string };
 
