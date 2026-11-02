@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, Sun, Moon, ArrowLeft } from "lucide-react";
 import logo from "@/assets/gravity-logo.png.asset.json";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,15 @@ export function Logo() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const isHome = useLocation({ select: (l) => l.pathname === "/" });
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const on = () => setAtTop(window.scrollY < 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
-    <header className={cn("sticky top-0 z-50", isHome && !open ? "bg-transparent" : "border-b border-border bg-background/80 backdrop-blur-xl")}>
+    <header className={cn("sticky top-0 z-50", isHome && atTop && !open ? "bg-transparent transition-colors" : "border-b border-border bg-background/80 backdrop-blur-xl")}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         {isHome ? <span className="w-9" /> : (
           <Link to="/" aria-label="Back to home"
