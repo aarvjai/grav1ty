@@ -100,7 +100,7 @@
   --sidebar-border: oklch(0.2 0.05 260 / 10%);
   --sidebar-ring: oklch(0.55 0.22 260);
   --gradient-fade: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--background) 60%, transparent) 55%, var(--background) 100%);
-  --gradient-side: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 70%, transparent) 45%, transparent 100%);
+  --gradient-side: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 92%, transparent) 40%, color-mix(in oklab, var(--background) 30%, transparent) 75%, transparent 100%);
   --shadow-glow: 0 0 40px -8px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 

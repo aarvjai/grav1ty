@@ -25,7 +25,7 @@ export function SportsGrid() {
 
 export function TournamentCard({ t }: { t: Tournament }) {
   return (
-    <div className="group relative overflow-hidden rounded-3xl border border-border bg-card">
+    <div className="dark group relative overflow-hidden rounded-3xl border border-border bg-card text-foreground">
       <img src={kreedotsavImg} alt={t.name} width={1600} height={912} loading="lazy"
         className="h-80 w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 md:h-[28rem]" />
       <div className="bg-fade absolute inset-0" />
