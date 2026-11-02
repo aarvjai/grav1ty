@@ -5,6 +5,7 @@ import { Section, EmptyState, Pill } from "@/components/site";
 import { TournamentCard, SportsGrid, AnnouncementCard, ViewAll } from "@/components/blocks";
 import { FEATURED, ANNOUNCEMENTS, SPORTS } from "@/lib/data";
 import heroImg from "@/assets/hero.jpg";
+import logo from "@/assets/gravity-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,15 +22,16 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="dark relative -mt-20 flex text-foreground bg-background min-h-[100svh] items-center overflow-hidden">
+      <section className="relative -mt-20 flex text-foreground bg-background min-h-[100svh] items-center overflow-hidden">
         <img src={heroImg} alt="Athlete mid-air dunk" width={1920} height={1088}
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
         <div className="bg-side absolute inset-0" />
+        <div className="absolute inset-0 bg-background/40 dark:bg-transparent md:bg-transparent" />
         <div className="bg-fade absolute inset-x-0 bottom-0 h-1/3" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pt-16">
           <div className="max-w-3xl animate-rise">
             <Pill>KREEDOTSAV 2026 · Dec 9–13</Pill>
-            <h1 className="mt-6 text-6xl font-extrabold leading-[0.9] sm:text-8xl lg:text-9xl">GRAVITY</h1>
+            <h1 className="mt-6"><img src={logo.url} alt="GRAVITY" width={857} height={552} className="h-40 w-auto invert sm:h-56 lg:h-64 dark:invert-0" /></h1>
             <p className="mt-5 font-display text-xl font-semibold tracking-wide text-primary sm:text-2xl">
               THE FORCE BEHIND SPORTS.
             </p>
