@@ -1,24 +1,87 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Radio, CalendarDays, Trophy, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Section, EmptyState, Pill } from "@/components/site";
+import { TournamentCard, SportsGrid, AnnouncementCard, ViewAll } from "@/components/blocks";
+import { FEATURED, ANNOUNCEMENTS, SPORTS } from "@/lib/data";
+import heroImg from "@/assets/hero.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "GRAVITY — The Force Behind Sports" },
+      { name: "description", content: "One platform. Every athlete. Every game. Home of KREEDOTSAV 2026, Bengaluru, Dec 9–13." },
+      { property: "og:title", content: "GRAVITY — The Force Behind Sports" },
+      { property: "og:description", content: "One platform. Every athlete. Every game." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden">
+        <img src={heroImg} alt="Athlete mid-air dunk" width={1920} height={1088}
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+        <div className="bg-side absolute inset-0" />
+        <div className="bg-fade absolute inset-x-0 bottom-0 h-1/3" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pt-16">
+          <div className="max-w-3xl animate-rise">
+            <Pill>KREEDOTSAV 2026 · Dec 9–13</Pill>
+            <h1 className="mt-6 text-6xl font-extrabold leading-[0.9] sm:text-8xl lg:text-9xl">GRAVITY</h1>
+            <p className="mt-5 font-display text-xl font-semibold tracking-wide text-primary sm:text-2xl">
+              THE FORCE BEHIND SPORTS.
+            </p>
+            <p className="mt-4 text-lg text-muted-foreground">One platform. Every athlete. Every game.</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button asChild variant="hero" size="xl"><Link to="/tournaments">Explore Tournaments</Link></Button>
+              <Button asChild variant="ghostLine" size="xl"><Link to="/live">View Live Scores</Link></Button>
+            </div>
+          </div>
+          <div className="mt-20 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-6 text-sm">
+            <div><div className="font-display text-3xl font-bold">{SPORTS.length}</div><div className="text-muted-foreground">Sports</div></div>
+            <div><div className="font-display text-3xl font-bold">5</div><div className="text-muted-foreground">Days</div></div>
+            <div><div className="font-display text-3xl font-bold">1</div><div className="text-muted-foreground">Platform</div></div>
+          </div>
+        </div>
+      </section>
+
+      <Section eyebrow="Featured tournament" title="KREEDOTSAV 2026" action={<ViewAll to="/tournaments" label="All tournaments" />}>
+        <TournamentCard t={FEATURED} />
+      </Section>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 pt-24 lg:grid-cols-2">
+        <div>
+          <h2 className="mb-6 flex items-center gap-3 text-2xl font-bold"><Pill live>Live</Pill> Live matches</h2>
+          <EmptyState icon={<Radio className="h-5 w-5" />} title="No matches live" body="Live scores start with KREEDOTSAV 2026 on December 9." />
+        </div>
+        <div>
+          <h2 className="mb-6 text-2xl font-bold">Upcoming fixtures</h2>
+          <EmptyState icon={<CalendarDays className="h-5 w-5" />} title="Schedule coming soon" body="Fixtures will be published after the draw." />
+        </div>
+      </div>
+
+      <Section eyebrow="Disciplines" title="Featured sports">
+        <SportsGrid />
+      </Section>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 pt-24 lg:grid-cols-2">
+        <div>
+          <div className="mb-6 flex items-center justify-between"><h2 className="text-2xl font-bold">Featured athletes</h2><ViewAll to="/athletes" label="Athletes" /></div>
+          <EmptyState icon={<User className="h-5 w-5" />} title="Profiles coming soon" body="Athlete profiles go live as registrations open." />
+        </div>
+        <div>
+          <div className="mb-6 flex items-center justify-between"><h2 className="text-2xl font-bold">Latest results</h2><ViewAll to="/fixtures" label="Results" /></div>
+          <EmptyState icon={<Trophy className="h-5 w-5" />} title="No results yet" body="Final scores appear here once matches finish." />
+        </div>
+      </div>
+
+      <Section eyebrow="Announcements" title="Tournament news" action={<ViewAll to="/news" label="All news" />}>
+        <div className="grid gap-4 md:grid-cols-2">
+          {ANNOUNCEMENTS.map((a) => <AnnouncementCard key={a.id} a={a} />)}
+        </div>
+      </Section>
+    </>
   );
 }
