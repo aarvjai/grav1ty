@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import logo from "@/assets/gravity-logo.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
@@ -15,10 +16,7 @@ export const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className="relative grid h-8 w-8 place-items-center rounded-full bg-primary shadow-glow">
-        <span className="h-3 w-3 rounded-full bg-background" />
-      </span>
-      <span className="font-display text-lg font-bold tracking-tight">GRAVITY</span>
+      <img src={logo.url} alt="GRAVITY" width={857} height={552} className="h-14 w-auto invert dark:invert-0" />
     </Link>
   );
 }
@@ -27,7 +25,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
@@ -41,9 +39,12 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}
         </button>
+        </div>
       </div>
       {open && (
         <nav className="border-t border-border px-5 py-4 lg:hidden">
@@ -150,5 +151,19 @@ export function Pill({ children, live }: { children: ReactNode; live?: boolean }
       {live && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-live" />}
       {children}
     </span>
+  );
+}
+
+export function ThemeToggle() {
+  const toggle = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  };
+  return (
+    <button onClick={toggle} aria-label="Toggle dark mode"
+      className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary">
+      <Sun className="hidden h-4 w-4 dark:block" />
+      <Moon className="h-4 w-4 dark:hidden" />
+    </button>
   );
 }
