@@ -152,7 +152,3 @@ export function Pill({ children, live }: { children: ReactNode; live?: boolean }
     </span>
   );
 }
-
-export function SportGrid() {
-  return null;
-}
