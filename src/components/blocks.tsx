@@ -3,6 +3,7 @@ import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
 import { SPORTS, formatRange, type Tournament, type Announcement } from "@/lib/data";
 import { Pill } from "./site";
 import kreedotsavImg from "@/assets/kreedotsav.jpg";
+import kreedotsavLight from "@/assets/kreedotsav-light.jpg";
 
 export function SportsGrid() {
   return (
@@ -25,9 +26,11 @@ export function SportsGrid() {
 
 export function TournamentCard({ t }: { t: Tournament }) {
   return (
-    <div className="dark group relative overflow-hidden rounded-3xl border border-border bg-card text-foreground">
+    <div className="group relative overflow-hidden rounded-3xl border border-border bg-card text-foreground">
       <img src={kreedotsavImg} alt={t.name} width={1600} height={912} loading="lazy"
-        className="h-80 w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 md:h-[28rem]" />
+        className="hidden h-80 w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 md:h-[28rem] dark:block" />
+      <img src={kreedotsavLight} alt={t.name} width={1600} height={912} loading="lazy"
+        className="h-80 w-full object-cover transition-transform duration-700 group-hover:scale-105 md:h-[28rem] dark:hidden" />
       <div className="bg-fade absolute inset-0" />
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
         <div className="mb-4 flex flex-wrap gap-2">
