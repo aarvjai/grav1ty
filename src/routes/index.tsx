@@ -5,6 +5,7 @@ import { Section, EmptyState, Pill } from "@/components/site";
 import { TournamentCard, SportsGrid, AnnouncementCard, ViewAll } from "@/components/blocks";
 import { FEATURED, ANNOUNCEMENTS, SPORTS } from "@/lib/data";
 import heroImg from "@/assets/hero.jpg";
+import heroLight from "@/assets/hero-light.jpg";
 import logo from "@/assets/gravity-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -24,7 +25,9 @@ function Index() {
     <>
       <section className="relative -mt-20 flex text-foreground bg-background min-h-[100svh] items-center overflow-hidden">
         <img src={heroImg} alt="Athlete mid-air dunk" width={1920} height={1088}
-          className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+          className="absolute inset-0 hidden h-full w-full object-cover object-[70%_center] dark:block" />
+        <img src={heroLight} alt="" width={1920} height={1088}
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center] dark:hidden" />
         <div className="bg-side absolute inset-0" />
         <div className="absolute inset-0 bg-background/40 dark:bg-transparent md:bg-transparent" />
         <div className="bg-fade absolute inset-x-0 bottom-0 h-1/3" />
