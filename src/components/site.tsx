@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu, X, Sun, Moon, ArrowLeft } from "lucide-react";
-import logo from "@/assets/gravity-logo.png.asset.json";
+import { Menu, X, Sun, Moon, ArrowLeft, UserRound } from "lucide-react";
+import wordmark from "@/assets/gravity-wordmark.png";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
@@ -13,10 +13,11 @@ export const NAV = [
   { to: "/news", label: "News & Media" },
 ] as const;
 
+
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src={logo.url} alt="GRAVITY" width={857} height={552} className="h-14 w-auto invert dark:invert-0" />
+      <img src={wordmark} alt="GRAVITY" width={511} height={130} className="h-9 w-auto invert dark:invert-0" />
     </Link>
   );
 }
@@ -54,6 +55,10 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
         <ThemeToggle />
+        <Link to="/account" aria-label="My GRAVITY"
+          className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary">
+          <UserRound className="h-4 w-4" />
+        </Link>
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}
         </button>

@@ -1,14 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
-import { SPORTS, formatRange, type Tournament, type Announcement } from "@/lib/data";
+import { formatRange, type Tournament, type Announcement } from "@/lib/data";
+import { useSports } from "@/lib/api";
 import { Pill } from "./site";
 import kreedotsavImg from "@/assets/kreedotsav.jpg";
 import kreedotsavLight from "@/assets/kreedotsav-light.jpg";
 
 export function SportsGrid() {
+  const { data: sports = [] } = useSports();
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-      {SPORTS.map((s, i) => (
+      {sports.map((s, i) => (
         <div
           key={s.slug}
           className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary/50"
