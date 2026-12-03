@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
-import { supabase } from "./supabase";
+import { realtime, supabase } from "./supabase";
 import {
   ANNOUNCEMENTS,
   SPORTS,
@@ -209,7 +209,7 @@ export function useMatches(f: MatchFilter = {}) {
       return must(await q) as MatchCard[];
     },
     // Live views also poll as a safety net in case the realtime socket drops.
-    refetchInterval: statuses?.includes("live") ? 30_000 : false,
+    refetchInterval: statuses?.includes("live") ? 15_000 : false,
   });
 }
 
@@ -222,10 +222,12 @@ export function useMatch(id: string) {
         await supabase.from("match_cards").select("*").eq("id", id).maybeSingle(),
       ) as MatchCard | null;
     },
+    // Polling fallback for networks where the realtime socket is blocked
+    refetchInterval: (q) => (q.state.data?.status === "live" ? 10_000 : false),
   });
 }
 
-export function useMatchEvents(matchId: string) {
+export function useMatchEvents(matchId: string, live = false) {
   return useQuery({
     queryKey: ["match-events", matchId],
     queryFn: async (): Promise<MatchEvent[]> => {
@@ -238,6 +240,7 @@ export function useMatchEvents(matchId: string) {
           .order("created_at", { ascending: false }),
       ) as MatchEvent[];
     },
+    refetchInterval: live ? 10_000 : false,
   });
 }
 
@@ -311,8 +314,8 @@ export function usePredictionTotals(matchId: string) {
 export function useLiveUpdates(matchId?: string) {
   const qc = useQueryClient();
   useEffect(() => {
-    if (!supabase) return;
-    const sb = supabase;
+    if (!realtime) return;
+    const sb = realtime;
     const ch = sb
       .channel(`live-${matchId ?? "all"}`)
       .on(

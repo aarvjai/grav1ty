@@ -24,7 +24,7 @@ export const Route = createFileRoute("/match/$id")({
 function MatchPage() {
   const { id } = Route.useParams();
   const { data: m, isLoading } = useMatch(id);
-  const { data: events } = useMatchEvents(id);
+  const { data: events } = useMatchEvents(id, m?.status === "live");
   useLiveUpdates(id);
 
   if (isLoading)

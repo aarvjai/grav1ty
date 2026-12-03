@@ -19,6 +19,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as TeamsRouteImport } from './routes/teams'
 import { Route as TournamentsRouteImport } from './routes/tournaments'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
+import { Route as SbSplatRouteImport } from './routes/sb/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const MatchIdRoute = MatchIdRouteImport.update({
   path: '/match/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SbSplatRoute = SbSplatRouteImport.update({
+  id: '/sb/$',
+  path: '/sb/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/teams': typeof TeamsRoute
   '/tournaments': typeof TournamentsRoute
   '/match/$id': typeof MatchIdRoute
+  '/sb/$': typeof SbSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/teams': typeof TeamsRoute
   '/tournaments': typeof TournamentsRoute
   '/match/$id': typeof MatchIdRoute
+  '/sb/$': typeof SbSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/teams': typeof TeamsRoute
   '/tournaments': typeof TournamentsRoute
   '/match/$id': typeof MatchIdRoute
+  '/sb/$': typeof SbSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/teams'
     | '/tournaments'
     | '/match/$id'
+    | '/sb/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/teams'
     | '/tournaments'
     | '/match/$id'
+    | '/sb/$'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/teams'
     | '/tournaments'
     | '/match/$id'
+    | '/sb/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   TeamsRoute: typeof TeamsRoute
   TournamentsRoute: typeof TournamentsRoute
   MatchIdRoute: typeof MatchIdRoute
+  SbSplatRoute: typeof SbSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MatchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sb/$': {
+      id: '/sb/$'
+      path: '/sb/$'
+      fullPath: '/sb/$'
+      preLoaderRoute: typeof SbSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +266,7 @@ const rootRouteChildren: RootRouteChildren = {
   TeamsRoute: TeamsRoute,
   TournamentsRoute: TournamentsRoute,
   MatchIdRoute: MatchIdRoute,
+  SbSplatRoute: SbSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
